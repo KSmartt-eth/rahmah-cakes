@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahmah Cakes and More</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FFF8F0;
+    --blush: #F4D7C8;
+    --rose: #C97B63;
+    --deep-rose: #8B4A36;
+    --chocolate: #3B1F14;
+    --gold: #D4956A;
+    --soft-white: #FFFDF9;
+    --muted: #9A7A70;
+    --text: #2C1810;
+    --card-bg: #FFF3EB;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(255,248,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,123,99,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--deep-rose);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: #fff !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    transition: background 0.25s !important;
+  }
+  .nav-cta:hover { background: var(--deep-rose) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,149,106,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(244,215,200,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--blush);
+    color: var(--deep-rose);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--chocolate);
+    margin-bottom: 1.2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 8px 24px rgba(201,123,99,0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--deep-rose);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(201,123,99,0.45);
+  }
+
+  .btn-secondary {
+    color: var(--rose);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s;
+  }
+
+  .btn-secondary:hover { gap: 0.7rem; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    height: 480px;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: var(--soft-white);
+    border-radius: 20px;
+    border: 1px solid rgba(201,123,99,0.15);
+    padding: 1.4rem;
+    transition: transform 0.3s ease;
+  }
+
+  .floating-card:hover { transform: translateY(-4px) !important; }
+
+  .card-main {
+    width: 300px;
+    top: 30px; left: 20px;
+    z-index: 3;
+    animation: float1 6s ease-in-out infinite;
+  }
+
+  .card-secondary {
+    width: 220px;
+    top: 160px; right: 0;
+    z-index: 2;
+    animation: float2 7s ease-in-out infinite;
+  }
+
+  .card-small {
+    width: 180px;
+    bottom: 20px; left: 60px;
+    z-index: 4;
+    animation: float3 5.5s ease-in-out infinite;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .card-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .card-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin-bottom: 0.25rem;
+  }
+
+  .card-price {
+    font-size: 0.88rem;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: #FFF0E8;
+    color: var(--rose);
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--chocolate);
+    color: rgba(255,255,255,0.7);
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .trust-item span:first-child { font-size: 1.1rem; }
+  .trust-item strong { color: #fff; }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--chocolate);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* MENU / PRODUCTS */
+  .menu-section { background: var(--soft-white); }
+
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    background: none;
+  }
+
+  .filter-tab.active {
+    background: var(--rose);
+    color: #fff;
+  }
+
+  .filter-tab:not(.active) {
+    border-color: rgba(201,123,99,0.3);
+    color: var(--muted);
+  }
+
+  .filter-tab:not(.active):hover {
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--soft-white);
+    border: 1px solid rgba(201,123,99,0.12);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(59,31,20,0.1);
+    border-color: rgba(201,123,99,0.25);
+  }
+
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-emoji-wrapper {
+    width: 70px; height: 70px;
+    background: var(--cream);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .product-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--rose);
+  }
+
+  .product-delivery {
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .add-btn {
+    width: 34px; height: 34px;
+    background: var(--rose);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-btn:hover {
+    background: var(--deep-rose);
+    transform: scale(1.1);
+  }
+
+  /* HOW IT WORKS */
+  .steps-section { background: var(--cream); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .step-card {
+    background: var(--soft-white);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(201,123,99,0.1);
+    position: relative;
+  }
+
+  .step-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--blush);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* SPECIALS */
+  .specials-section {
+    background: var(--chocolate);
+    color: #fff;
+  }
+
+  .specials-section .section-title { color: #fff; }
+  .specials-section .section-label { color: var(--gold); }
+  .specials-section .section-desc { color: rgba(255,255,255,0.6); }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .special-card {
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .special-card.featured {
+    background: var(--rose);
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .special-card.small {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .special-card-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: auto;
+    padding-bottom: 1.5rem;
+  }
+
+  .special-card.featured .special-card-emoji {
+    font-size: 4.5rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+  }
+
+  .special-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.35rem;
+  }
+
+  .special-card.featured .special-name { font-size: 1.6rem; }
+
+  .special-price {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  .special-card.featured .special-price { color: rgba(255,255,255,0.85); font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--chocolate);
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: #fff; }
+
+  .footer-copy { font-size: 0.78rem; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: rgba(212,149,106,0.15);
+    color: var(--gold);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    font-weight: 500;
+    border: 1px solid rgba(212,149,106,0.25);
+    margin-bottom: 0.6rem;
+  }
+
+  /* TESTIMONIAL STRIP */
+  .testimonial-section {
+    background: var(--blush);
+    padding: 4rem;
+    text-align: center;
+  }
+
+  .testimonial-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--chocolate);
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .testimonial-author {
+    font-size: 0.85rem;
+    color: var(--rose);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* OPEN BADGE */
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(52,199,89,0.12);
+    color: #1a7a35;
+    border: 1px solid rgba(52,199,89,0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .open-dot {
+    width: 7px; height: 7px;
+    background: #34c759;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 2rem; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .specials-grid { grid-template-columns: 1fr; }
+    .trust-bar { flex-wrap: wrap; gap: 1rem; padding: 1rem 2rem; }
+    .menu-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rahmah Cakes</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="https://www.quadstores.com/" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="open-badge">
+      <span class="open-dot"></span>
+      Store Open — We're Delivering!
+    </div>
+    <h1>Sweet treats <em>made</em> with love</h1>
+    <p class="hero-desc">Soft, freshly made cakes, pancakes, and puff puff delivered straight to your door — making your weekends sweeter and more memorable.</p>
+    <div class="hero-actions">
+      <a href="https://www.quadstores.com/" class="btn-primary">Order Now &rarr;</a>
+      <a href="#menu" class="btn-secondary">See Menu &rarr;</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="floating-card card-main">
+        <span class="card-emoji">🎂</span>
+        <div class="card-label">Bento Cakes</div>
+        <div class="card-price">From ₦10,000</div>
+        <span class="card-tag">✨ Best Seller</span>
+      </div>
+      <div class="floating-card card-secondary">
+        <span class="card-emoji">🥞</span>
+        <div class="card-label">Pancakes</div>
+        <div class="card-price">₦2,200</div>
+        <span class="card-tag">🚀 Next Day</span>
+      </div>
+      <div class="floating-card card-small">
+        <span class="card-emoji">🧁</span>
+        <div class="card-label">Cupcakes</div>
+        <div class="card-price">From ₦500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>🚚</span><span>Fast <strong>Next-Day Delivery</strong></span></div>
+  <div class="trust-item"><span>💕</span><span>Made with <strong>Premium Ingredients</strong></span></div>
+  <div class="trust-item"><span>🎁</span><span>Perfect for <strong>Gifting & Celebrations</strong></span></div>
+  <div class="trust-item"><span>✅</span><span>Freshly <strong>Baked to Order</strong></span></div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label">Our Menu</div>
+      <h2 class="section-title">Something sweet<br>for every craving</h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-tab" onclick="filterProducts('cakes', this)">Cakes</button>
+      <button class="filter-tab" onclick="filterProducts('treats', this)">Treats</button>
+      <button class="filter-tab" onclick="filterProducts('snacks', this)">Snacks</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+
+    <div class="product-card fade-up" data-category="cakes">
+      <div class="product-emoji-wrapper">🎂</div>
+      <div class="badge">⭐ Most Popular</div>
+      <div class="product-name">Bento Cakes</div>
+      <div class="product-desc">Mini celebration cakes, beautifully frosted and delicious in every bite. Choose buttercream or whipped cream.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">From ₦10,000</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="cakes">
+      <div class="product-emoji-wrapper">🍫</div>
+      <div class="product-name">Frosted Foil Cake</div>
+      <div class="product-desc">Soft, moist, and beautifully frosted. Rich flavor with the perfect touch of sweetness. Mini or medium sizes.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">From ₦2,500</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="cakes">
+      <div class="product-emoji-wrapper">🍰</div>
+      <div class="product-name">Cake Slices</div>
+      <div class="product-desc">Soft, moist, and made with love. The perfect sweet treat for every mood, freshly baked and beautifully finished.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">From ₦3,000</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="cakes">
+      <div class="product-emoji-wrapper">🧁</div>
+      <div class="product-name">Frosted Cupcakes (Box of 6)</div>
+      <div class="product-desc">Soft, moist cupcakes topped with smooth creamy buttercream icing. Perfect for gifting or sharing with family.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">₦10,000</div>
+          <div class="product-delivery">📦 2-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="treats">
+      <div class="product-emoji-wrapper">🧁</div>
+      <div class="product-name">Cupcakes</div>
+      <div class="product-desc">Soft, moist, and freshly baked cupcakes made with premium ingredients. Perfect for birthdays, gifts, or everyday treats.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">₦500</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="treats">
+      <div class="product-emoji-wrapper">🥞</div>
+      <div class="product-name">Pancakes with Toppings</div>
+      <div class="product-desc">Soft, fluffy, freshly-made pancakes perfect for breakfast or a sweet treat anytime. Comes in a plate of 3.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">₦2,200</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="snacks">
+      <div class="product-emoji-wrapper">🍡</div>
+      <div class="product-name">Soft Puff Puff (6 pcs)</div>
+      <div class="product-desc">Light, fluffy, and freshly made puff puff. Perfect for sharing or enjoying solo on a lazy afternoon.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">₦500</div>
+          <div class="product-delivery">🚚 Next-day delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-category="snacks">
+      <div class="product-emoji-wrapper">🌶️</div>
+      <div class="product-name">Peppered Meat</div>
+      <div class="product-desc">Perfectly seasoned and well-spiced. A savory treat made to satisfy every craving, any time of day.</div>
+      <div class="product-footer">
+        <div>
+          <div class="product-price">₦200</div>
+          <div class="product-delivery">🚀 Fast delivery</div>
+        </div>
+        <button class="add-btn" onclick="openStore()">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" id="how">
+  <div style="max-width: 500px;">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From our kitchen<br>to your doorstep</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card fade-up">
+      <div class="step-number">01</div>
+      <div class="step-title">Browse & Choose</div>
+      <div class="step-desc">Explore our full menu of freshly made cakes, cupcakes, pancakes, and more. Pick your favorites and your preferred frosting style.</div>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-number">02</div>
+      <div class="step-title">Place Your Order</div>
+      <div class="step-desc">Order through our QuadStores page. It only takes a minute — your sweet treats will be baked fresh specifically for you.</div>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-number">03</div>
+      <div class="step-title">Delivered Fresh</div>
+      <div class="step-desc">Most items arrive the very next day. Sit back, relax, and get ready for something truly delicious at your door.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section">
+  <div class="testimonial-text">"The best bento cake I've ever had — moist, beautifully decorated, and delivered right on time. Will definitely be ordering again!"</div>
+  <div class="testimonial-author">— Happy Customer</div>
+</div>
+
+<!-- SPECIALS -->
+<section class="specials-section" id="specials">
+  <div class="section-label">Weekend Specials</div>
+  <h2 class="section-title">Perfect for any occasion</h2>
+  <p class="section-desc">Whether it's a birthday, a gift, or just a treat-yourself moment — we've got something made just for you.</p>
+
+  <div class="specials-grid">
+    <div class="special-card featured">
+      <span class="special-card-emoji">🎂</span>
+      <div style="margin-top: auto;">
+        <div class="badge">Most Loved</div>
+        <div class="special-name">Bento Cake</div>
+        <div class="special-price">The perfect mini celebration — From ₦10,000</div>
+      </div>
+    </div>
+    <div class="special-card small">
+      <span class="special-card-emoji" style="font-size:2rem; display:block; margin-bottom:0.75rem;">🥞</span>
+      <div class="special-name">Pancake Plate</div>
+      <div class="special-price">Fluffy & fresh — ₦2,200</div>
+    </div>
+    <div class="special-card small">
+      <span class="special-card-emoji" style="font-size:2rem; display:block; margin-bottom:0.75rem;">🧁</span>
+      <div class="special-name">Box of Cupcakes</div>
+      <div class="special-price">Gift-ready — ₦10,000</div>
+    </div>
+    <div class="special-card small">
+      <span class="special-card-emoji" style="font-size:2rem; display:block; margin-bottom:0.75rem;">🍡</span>
+      <div class="special-name">Puff Puff (6 pcs)</div>
+      <div class="special-price">Light & fluffy — ₦500</div>
+    </div>
+    <div class="special-card small">
+      <span class="special-card-emoji" style="font-size:2rem; display:block; margin-bottom:0.75rem;">🍰</span>
+      <div class="special-name">Foil Cake</div>
+      <div class="special-price">Mini or medium — From ₦2,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div style="background: var(--rose); padding: 4rem; text-align: center;">
+  <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; margin-bottom: 1rem; font-weight: 700;">Ready to make your weekend sweeter?</h2>
+  <p style="color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-weight: 300; font-size: 1rem;">Order now and get fresh, delicious treats delivered right to you.</p>
+  <a href="https://www.quadstores.com/" style="background:#fff; color: var(--rose); padding: 0.9rem 2.5rem; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; display: inline-block;">Order on QuadStores &rarr;</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Rahmah Cakes &amp; More</div>
+    <div class="footer-tagline">Making your weekends sweet &amp; memorable 💕</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="https://www.quadstores.com/">Order Now</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2025 Rahmah Cakes and More</div>
+</footer>
+
+<script>
+  function openStore() {
+    window.open('https://www.quadstores.com/', '_blank');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
